@@ -39,5 +39,5 @@ Pastikan perangkat latihan Anda telah menyiapkan komponen berikut:
 ### 1. Unduh Repositori (Pertama Kali)
 Buka terminal di Kali Linux, lalu jalankan:
 ```bash
-git clone [https://github.com/arsintek/lks-cybersec-lab.git](https://github.com/arsintek/lks-cybersec-lab.git)
+git clone https://github.com/arsintek/lks-cybersec-lab.git
 cd lks-cybersec-lab
