@@ -1,10 +1,3 @@
----
-
-### 2. File `00-onboarding/cek-kesiapan.sh`
-
-Skrip ini dirancang ringan, aman, dan ramah pemula. Selain mengecek *tools* wajib di Kali Linux peserta, di bagian akhir ada **mini-flag pemanasan** agar siswa langsung merasakan sensasi CTF sejak Hari-1.
-
-```bash
 #!/bin/bash
 
 # ==========================================================
@@ -19,7 +12,7 @@ YELLOW='\033[1;33m'
 CYAN='\033[0;36m'
 NC='\033[0m' # No Color
 
-clear
+[ -t 1 ] && clear 2>/dev/null || true
 echo -e "${CYAN}==========================================================${NC}"
 echo -e "${CYAN}   CEK KESIAPAN LAB - LKS CYBER SECURITY (ARSINTEK)       ${NC}"
 echo -e "${CYAN}==========================================================${NC}"
@@ -27,10 +20,12 @@ echo ""
 
 # 1. Informasi Sistem Dasar
 echo -e "${YELLOW}[1] Informasi Sistem:${NC}"
+OS_NAME=$(grep -E '^PRETTY_NAME=' /etc/os-release 2>/dev/null | cut -d= -f2- | tr -d '"')
+IP_LOCAL=$(hostname -I 2>/dev/null | awk '{print $1}')
 echo "    User Aktif : $(whoami)"
 echo "    Hostname   : $(hostname)"
-echo "    OS         : $(grep -E '^PRETTY_NAME=' /etc/os-release 2>/dev/null | cut -d= -f2 | tr -d '\"' || uname -s)"
-echo "    IP Lokal   : $(hostname -I 2>/dev/null | awk '{print $1}')"
+echo "    OS         : ${OS_NAME:-$(uname -s)}"
+echo "    IP Lokal   : ${IP_LOCAL:-Tidak terdeteksi}"
 echo ""
 
 # 2. Pengecekan Tools Wajib LKS
@@ -40,7 +35,7 @@ TOOLS=("git" "nmap" "python3" "openssl" "strings" "curl" "exiftool" "binwalk")
 MISSING=0
 
 for tool in "${TOOLS[@]}"; do
-    if command -v "$tool" &> /dev/null; then
+    if command -v "$tool" >/dev/null 2>&1; then
         echo -e "    [${GREEN}OK${NC}] $tool tersedia"
     else
         echo -e "    [${RED}MISSING${NC}] $tool belum terinstal"
@@ -51,7 +46,7 @@ echo ""
 
 # 3. Pengecekan Tools Tambahan (Opsional untuk Modul Web)
 echo -e "${YELLOW}[3] Pengecekan Perkakas Tambahan (Opsional):${NC}"
-if command -v docker &> /dev/null; then
+if command -v docker >/dev/null 2>&1; then
     echo -e "    [${GREEN}OK${NC}] docker tersedia"
 else
     echo -e "    [${YELLOW}INFO${NC}] docker belum terinstal (opsional, baru dipakai di Modul 3 Web)"
@@ -60,7 +55,7 @@ echo ""
 
 # 4. Ringkasan & Flag Pemanasan
 echo -e "${CYAN}----------------------------------------------------------${NC}"
-if [ $MISSING -eq 0 ]; then
+if [ "$MISSING" -eq 0 ]; then
     echo -e "${GREEN}SELAMAT! Semua perkakas wajib sudah siap digunakan.${NC}"
 else
     echo -e "${YELLOW}PERHATIAN: Ada $MISSING perkakas wajib yang belum terinstal.${NC}"
