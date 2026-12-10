@@ -1,0 +1,33 @@
+Dec 22 07:55:01 srv-prod CRON[1001]: pam_unix(cron:session): session opened for user root(uid=0)
+Dec 22 07:55:02 srv-prod CRON[1001]: pam_unix(cron:session): session closed for user root
+Dec 22 08:01:14 srv-prod sshd[1102]: Accepted publickey for admin_resmi from 192.168.56.10 port 50110 ssh2
+Dec 22 08:02:07 srv-prod sshd[1201]: Failed password for root from 203.0.113.88 port 41001 ssh2
+Dec 22 08:02:14 srv-prod sshd[1202]: Failed password for root from 203.0.113.88 port 41002 ssh2
+Dec 22 08:02:21 srv-prod sshd[1203]: Failed password for root from 203.0.113.88 port 41003 ssh2
+Dec 22 08:03:28 srv-prod sshd[1204]: Failed password for root from 203.0.113.88 port 41004 ssh2
+Dec 22 08:03:35 srv-prod sshd[1205]: Failed password for root from 203.0.113.88 port 41005 ssh2
+Dec 22 08:03:42 srv-prod sshd[1206]: Failed password for root from 203.0.113.88 port 41006 ssh2
+Dec 22 08:03:30 srv-prod sshd[1306]: Failed password for invalid user test from 198.51.100.44 port 42006 ssh2
+Dec 22 08:03:49 srv-prod sshd[1207]: Failed password for root from 203.0.113.88 port 41007 ssh2
+Dec 22 08:04:56 srv-prod sshd[1208]: Failed password for root from 203.0.113.88 port 41008 ssh2
+Dec 22 08:04:03 srv-prod sshd[1209]: Failed password for root from 203.0.113.88 port 41009 ssh2
+Dec 22 08:04:10 srv-prod sshd[1210]: Failed password for root from 203.0.113.88 port 41010 ssh2
+Dec 22 08:04:17 srv-prod sshd[1211]: Failed password for root from 203.0.113.88 port 41011 ssh2
+Dec 22 08:05:24 srv-prod sshd[1212]: Failed password for root from 203.0.113.88 port 41012 ssh2
+Dec 22 08:05:00 srv-prod sshd[1312]: Failed password for invalid user test from 198.51.100.44 port 42012 ssh2
+Dec 22 08:05:31 srv-prod sshd[1213]: Failed password for root from 203.0.113.88 port 41013 ssh2
+Dec 22 08:05:38 srv-prod sshd[1214]: Failed password for root from 203.0.113.88 port 41014 ssh2
+Dec 22 08:05:45 srv-prod sshd[1215]: Failed password for root from 203.0.113.88 port 41015 ssh2
+Dec 22 08:06:52 srv-prod sshd[1216]: Failed password for root from 203.0.113.88 port 41016 ssh2
+Dec 22 08:06:59 srv-prod sshd[1217]: Failed password for root from 203.0.113.88 port 41017 ssh2
+Dec 22 08:06:06 srv-prod sshd[1218]: Failed password for root from 203.0.113.88 port 41018 ssh2
+Dec 22 08:06:30 srv-prod sshd[1318]: Failed password for invalid user test from 198.51.100.44 port 42018 ssh2
+Dec 22 08:06:13 srv-prod sshd[1219]: Failed password for root from 203.0.113.88 port 41019 ssh2
+Dec 22 08:07:20 srv-prod sshd[1220]: Failed password for root from 203.0.113.88 port 41020 ssh2
+Dec 22 08:07:27 srv-prod sshd[1221]: Failed password for root from 203.0.113.88 port 41021 ssh2
+Dec 22 08:09:11 srv-prod sshd[1401]: Failed password for operator_lama from 203.0.113.88 port 43102 ssh2
+Dec 22 08:09:18 srv-prod sshd[1405]: Accepted password for operator_lama from 203.0.113.88 port 43109 ssh2
+Dec 22 08:09:19 srv-prod sshd[1405]: pam_unix(sshd:session): session opened for user operator_lama(uid=1004)
+Dec 22 08:10:04 srv-prod sudo: operator_lama : TTY=pts/2 ; PWD=/home/operator_lama ; USER=root ; COMMAND=/usr/sbin/useradd -m -s /bin/bash -c "ARSINTEK{log_auth_intrusi_teridentifikasi}" svc_hidden
+Dec 22 08:10:42 srv-prod sshd[1405]: pam_unix(sshd:session): session closed for user operator_lama
+Dec 22 08:15:00 srv-prod sshd[1510]: Accepted publickey for admin_resmi from 192.168.56.10 port 50442 ssh2
