@@ -1,0 +1,4 @@
+# Tantangan 1: Multi-Layer Encoding (Base64 -> Base32 -> Hex)
+# Dekode secara bertahap menggunakan terminal (base64 -d, base32 -d, xxd -r -p) atau CyberChef!
+
+R1FZVEtNUlZHTTJEU05ERkdVMkRJTkpVTUkzV0VOUlZHWlNUTU1aV01ZM0RJTlJaR1pTVE1OWlZNWTNERU5aVkdaUkRNTUpXTVUyV01OUlZHWlNUTVlSWEdJM0RTTlpRRzRaVE1PSlZNWTNEQ05URUdZWVRNWkpYTVE9PT09PT0=

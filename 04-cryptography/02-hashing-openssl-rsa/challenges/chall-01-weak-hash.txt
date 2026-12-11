@@ -1,0 +1,9 @@
+# Tantangan 1: Identifikasi Hash & Audit Kata Sandi Lemah (MD5)
+# Temukan kata sandi asli dari TARGET_HASH menggunakan wordlist-mini.txt atau CrackStation.
+# Format Flag 1: ARSINTEK{md5_<password_ditemukan>}
+
+TARGET_HASH=66ef28a6b9444cd2ec7718e1f6086936
+
+# Contoh perbandingan panjang hash:
+# SHA-1   (40 hex): 1f605d1fce5b6588a1f0acffce9b05ff8c80d245
+# SHA-256 (64 hex): 59b2c233c2aa8ec45d4b6ab474aef837c3c04c9fef118e907a841b18624e74a1

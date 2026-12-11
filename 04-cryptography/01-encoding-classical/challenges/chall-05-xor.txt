@@ -1,0 +1,5 @@
+# Tantangan 5: Single-Byte XOR Cipher (Hex)
+# Setiap byte plaintext di-XOR dengan 1 kunci byte yang sama (0x00..0xFF).
+# Petunjuk: gunakan CyberChef (From Hex -> XOR Brute Force) atau loop Python 0..255 mencari 'ARSINTEK{'.
+
+1b080913140e1f1121223528052933343d363f0538232e3f0538282f2e3f3c3528393f05353127

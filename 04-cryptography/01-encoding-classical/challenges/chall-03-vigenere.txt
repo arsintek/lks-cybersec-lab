@@ -1,0 +1,4 @@
+# Tantangan 3: Vigenere Cipher
+# Kata kunci (key) adalah nama organisasi penyelenggara lab ini (8 huruf kapital).
+
+AIKQAMIU{vzymaxvo_klfkv_dpkszc_jrklkszd}

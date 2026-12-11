@@ -1,0 +1,3 @@
+[DOKUMEN RILIS B - TERVERIFIKASI ASLI]
+Hash SHA-256 berkas ini cocok 100% dengan checksum resmi.
+FLAG 2: ARSINTEK{sha256_verifikasi_integritas_valid}

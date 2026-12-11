@@ -1,0 +1,3 @@
+[DOKUMEN RILIS A - TELAH DIMODIFIKASI PENYERANG]
+Dokumen ini gagal verifikasi SHA-256!
+FLAG: ARSINTEK{ini_flag_palsu_jangan_diambil}

@@ -1,0 +1,4 @@
+# Tantangan 4: Atbash Cipher (Cermin Alfabet A<->Z, B<->Y, ...)
+# Gunakan CyberChef (Atbash Cipher), dCode, atau skrip Python 3.
+
+ZIHRMGVP{zgyzhs_xvinrm_zouzyvg_nfwzs}

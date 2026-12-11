@@ -1,0 +1,8 @@
+# Tantangan 4: Kelemahan RSA — Modulus Kecil (n = p * q)
+# Setiap blok pesan (3 byte ASCII, big-endian) dienkripsi dengan c = pow(m, e, n).
+# Tugas: Faktorkan n menjadi p dan q, hitung phi = (p-1)*(q-1) dan d = pow(e, -1, phi),
+# lalu dekripsi setiap angka di daftar c_blocks dengan m = pow(c, d, n).
+
+n = 100160063
+e = 65537
+c_blocks = [56618962, 65897815, 41242495, 97996887, 14563289, 67075458, 53899104, 59404448, 55950387, 63909413, 49522985, 61256228, 86404743]

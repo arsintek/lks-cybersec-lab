@@ -1,0 +1,5 @@
+# Tantangan 3: Dekripsi Simetris OpenSSL (AES-256-CBC + PBKDF2)
+# Berkas terenkripsi : chall-03-aes-openssl.enc
+# Passphrase         : lks_semarang_2027
+# Perintah dekripsi  :
+#   openssl enc -aes-256-cbc -pbkdf2 -d -in chall-03-aes-openssl.enc -out hasil.txt
