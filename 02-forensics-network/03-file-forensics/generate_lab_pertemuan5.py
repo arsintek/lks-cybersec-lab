@@ -10,7 +10,8 @@ Membuat struktur folder dan berkas latihan untuk:
 Catatan Mentor:
 Ganti seluruh nilai placeholder pada bagian KONFIGURASI (format flag repo:
 ARSINTEK{...}) sebelum menjalankan skrip dan mengunggah folder hasil ke
-repositori lab. Jalankan dari root repositori `lks-cybersec-lab`.
+repositori lab. Skrip dapat dijalankan dari direktori mana saja dan akan
+membuat subfolder artefak di folder yang sama dengan skrip ini.
 """
 
 import base64
@@ -36,7 +37,7 @@ SECRETS = {
     "f04_flag": "7de1703c-f4ef-441a-a6e1-71994f351f48",
 }
 
-OUTPUT_DIR = Path("/")
+OUTPUT_DIR = Path(__file__).resolve().parent
 
 
 def make_minimal_png(width: int = 16, height: int = 16) -> bytes:
