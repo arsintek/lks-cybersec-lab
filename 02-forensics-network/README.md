@@ -6,12 +6,13 @@ Peserta berlatih menganalisis artefak berkas asli (gambar JPEG/PNG, berkas terse
 
 ---
 
-## 📂 Daftar Lab Praktik Modul 2 (Selaras Silabus Sesi 6–7)
+## 📂 Daftar Lab Praktik Modul 2 (Selaras Silabus Sesi 5–7)
 
 | Lab | Folder | Fokus Materi & Kisi-Kisi | Perkakas Utama |
 | :---: | :--- | :--- | :--- |
 | **01** | [`01-metadata-stego-carving/`](./01-metadata-stego-carving/README.md) | Analisis metadata EXIF/PNG, `strings`, *magic bytes*, *file carving*, & steganography LSB dasar | `file`, `exiftool`, `strings`, `binwalk`, `foremost`, `python3` |
 | **02** | [`02-pcap-log-forensics/`](./02-pcap-log-forensics/README.md) | *Network forensics* pada berkas `PCAP` (FTP, HTTP, DNS exfiltration) & *log forensics* web/autentikasi | `wireshark`, `tshark`, `grep`, `awk`, `sort`, `uniq` |
+| **03** | [`03-file-forensics/`](./03-file-forensics/README.md) | Latihan *file forensics* Pertemuan 5 (*triage* 5 langkah, `steghide`, *carving*, & Mini-CTF F-01 s.d. F-04 via generator Python) | `file`, `exiftool`, `strings`, `binwalk`, `foremost`, `steghide`, `zsteg` |
 
 ---
 
@@ -29,10 +30,11 @@ Saat menerima berkas bukti forensik pada lomba CTF, biasakan menjalankan urutan 
    exiftool nama_berkas
    strings -n 6 nama_berkas | grep -iE "ARSINTEK|flag|pass|secret"
    ```
-3. **Deteksi & ekstrak berkas sisipan (*file carving*):**
+3. **Deteksi & ekstrak berkas sisipan (*file carving*) atau steganografi:**
    ```bash
    binwalk nama_berkas
    binwalk -e nama_berkas
+   # Steganografi: steghide (JPEG/WAV) atau zsteg (PNG/BMP)
    ```
 4. **Analisis lalu lintas jaringan (`PCAP`/`PCAPNG`):**
    - Buka di **Wireshark**, cek *Statistics → Protocol Hierarchy* & *Conversations*.
