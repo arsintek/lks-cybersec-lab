@@ -26,17 +26,17 @@ from pathlib import Path
 # KONFIGURASI MENTOR (Isi dengan nilai latihan Anda sebelum eksekusi)
 # ==============================================================================
 SECRETS = {
-    "lab1_passphrase": "<ISI_PASSPHRASE_LAB1>",
-    "lab2_base64_msg": "<ISI_PESAN_BASE64_LAB2>",
-    "lab2_steg_msg": "<ISI_PESAN_STEGO_LAB2>",
-    "lab3_carved_text": "<ISI_TEKS_CARVING_LAB3>",
-    "f01_flag": "ARSINTEK{<ISI_FLAG_F01>}",
-    "f02_flag": "ARSINTEK{<ISI_FLAG_F02>}",
-    "f03_flag": "ARSINTEK{<ISI_FLAG_F03>}",
-    "f04_flag": "ARSINTEK{<ISI_FLAG_F04>}",
+    "lab1_passphrase": "lab01_secret",
+    "lab2_base64_msg": "lab02_secret",
+    "lab2_steg_msg": "lab02_steg_secret",
+    "lab3_carved_text": "lab03_carved_secret",
+    "f01_flag": "70e53bd3-2ffa-40af-a425-59906e4781d8",
+    "f02_flag": "23bb71fc-b3ef-4864-b096-6700a7db9e86",
+    "f03_flag": "0fa1b4c0-8f84-49e0-84c7-56a8dd84b01a",
+    "f04_flag": "7de1703c-f4ef-441a-a6e1-71994f351f48",
 }
 
-OUTPUT_DIR = Path("02-forensics-network/03-file-forensics")
+OUTPUT_DIR = Path("/")
 
 
 def make_minimal_png(width: int = 16, height: int = 16) -> bytes:
