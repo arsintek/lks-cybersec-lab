@@ -13,6 +13,7 @@ Peserta berlatih menganalisis artefak berkas asli (gambar JPEG/PNG, berkas terse
 | **01** | [`01-metadata-stego-carving/`](./01-metadata-stego-carving/README.md) | Analisis metadata EXIF/PNG, `strings`, *magic bytes*, *file carving*, & steganography LSB dasar | `file`, `exiftool`, `strings`, `binwalk`, `foremost`, `python3` |
 | **02** | [`02-pcap-log-forensics/`](./02-pcap-log-forensics/README.md) | *Network forensics* pada berkas `PCAP` (FTP, HTTP, DNS exfiltration) & *log forensics* web/autentikasi | `wireshark`, `tshark`, `grep`, `awk`, `sort`, `uniq` |
 | **03** | [`03-file-forensics/`](./03-file-forensics/README.md) | Latihan *file forensics* Pertemuan 5 (*triage* 5 langkah, `steghide`, *carving*, & Mini-CTF F-01 s.d. F-04 via generator Python) | `file`, `exiftool`, `strings`, `binwalk`, `foremost`, `steghide`, `zsteg` |
+| **04** | [`pertemuan-6/`](./pertemuan-6/README.md) | Latihan **Network & Log Forensics Pertemuan 6**: Lab 1 Wireshark HTTP/Export Objects, Lab 2A/2B `auth.log` & `access.log`, serta Mini-CTF N-01 s.d. N-04 (FTP, DNS exfil Base64, SSH breach, web attack) | `wireshark`, `tshark`, `grep`, `awk`, `sort`, `uniq`, `base64`, `unzip` |
 
 ---
 
