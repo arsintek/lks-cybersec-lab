@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generator Artefak Lab Pertemuan 6 — Network & Log Forensics (LKS Cyber Security)
-Membuat berkas praktik terpandu dan Mini-CTF N-01 s.d. N-04:
+Membuat berkas praktik terpandu dan Mini-CTF N-01 s.d. N-05:
 - capture_insiden.pcapng   (Lab 1: kredensial HTTP POST + ekspor arsip ZIP)
 - auth.log                 (Lab 2A: brute-force SSH)
 - access.log               (Lab 2B: SQLi/LFI & akses file sensitif)
@@ -9,6 +9,7 @@ Membuat berkas praktik terpandu dan Mini-CTF N-01 s.d. N-04:
 - mini-ctf/N02_dns_exfil.pcapng
 - mini-ctf/N03_ssh_breach.log
 - mini-ctf/N04_web_attack.log
+- mini-ctf/N05_web01_db_password/ (config.php, index.php, uploads/)
 
 Catatan Mentor:
 Skrip ini hanya memakai pustaka standar Python 3 (tanpa Scapy/tshark) sehingga
@@ -41,6 +42,7 @@ SECRETS = {
     "n03_accepted_time": "03:17:42",
     "n03_user": "svc_backup",
     "n04_flag": "ARSINTEK{d1r_tr4v3rs4l_sqli_200}",
+    "n05_db_pass": "Sup3rDbP@ss",
 }
 
 OUTPUT_DIR = Path(__file__).resolve().parent
@@ -744,6 +746,78 @@ def build_n04() -> None:
 
 
 # ==============================================================================
+# MINI-CTF N-05 (BONUS) — N05_web01_db_password/
+# ==============================================================================
+def build_n05() -> None:
+    challenge_dir = OUTPUT_DIR / "mini-ctf" / "N05_web01_db_password"
+    uploads_dir = challenge_dir / "uploads"
+    uploads_dir.mkdir(parents=True, exist_ok=True)
+    (uploads_dir / ".gitkeep").write_text("", encoding="utf-8")
+
+    config_php = f"""<?php
+$db_host = 'localhost';
+$db_user = 'webapp';
+$db_pass = '{SECRETS['n05_db_pass']}';
+$db_name = 'shop';
+?>
+"""
+    (challenge_dir / "config.php").write_text(config_php, encoding="utf-8")
+
+    index_php = """<?php
+// Halaman utama aplikasi toko internal web01
+require __DIR__ . '/config.php';
+
+$conn = @mysqli_connect($db_host, $db_user, $db_pass, $db_name);
+if (!$conn) {
+    http_response_code(500);
+    die('Koneksi database gagal.');
+}
+
+$result = mysqli_query($conn, 'SELECT id, nama, harga FROM produk LIMIT 10');
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Toko Internal web01</title>
+</head>
+<body>
+  <h1>Toko Internal web01</h1>
+  <p>Halaman utama aplikasi toko.</p>
+</body>
+</html>
+"""
+    (challenge_dir / "index.php").write_text(index_php, encoding="utf-8")
+
+    briefing = """# 🖥️ Briefing Misi N-05 (Bonus) — Cari Password Database
+
+**Konteks:**
+
+Kamu sudah mendapatkan akses shell di server web `web01` sebagai user `www-data`. Aplikasi toko yang berjalan di server tersebut membaca password database dari sebuah file konfigurasi di dalam web root.
+
+**Misi:**
+
+Jelajahi direktori kerja, temukan file yang tepat, baca isinya, dan temukan password database. Folder `N05_web01_db_password/` pada lab ini adalah simulasi direktori `~/html` di server `web01`.
+
+**Cara menjalankan:**
+
+Tidak ada layanan web atau koneksi jaringan yang perlu dijalankan. Lakukan investigasi langsung dari terminal Kali Linux:
+
+```bash
+cd ~/latihan-p6/mini-ctf/N05_web01_db_password
+ls
+```
+
+Gunakan perintah shell dasar seperti `ls`, `cat`, `file`, `find`, atau `grep` untuk menemukan dan membaca file yang relevan.
+
+**Jawaban:**
+
+Temukan password database. Kamu dapat menuliskan password apa adanya atau dalam format flag `ARSINTEK{<password>}` — keduanya diterima skrip verifikasi.
+"""
+    (OUTPUT_DIR / "mini-ctf" / "BRIEFING-N05.md").write_text(briefing, encoding="utf-8")
+
+
+# ==============================================================================
 # MAIN
 # ==============================================================================
 def main() -> None:
@@ -755,6 +829,7 @@ def main() -> None:
     build_n02(base + 7200)
     build_n03()
     build_n04()
+    build_n05()
     print(f"[OK] Artefak lab Pertemuan 6 berhasil dibuat di: {OUTPUT_DIR.resolve()}")
     for rel in [
         "capture_insiden.pcapng",
@@ -764,6 +839,9 @@ def main() -> None:
         "mini-ctf/N02_dns_exfil.pcapng",
         "mini-ctf/N03_ssh_breach.log",
         "mini-ctf/N04_web_attack.log",
+        "mini-ctf/N05_web01_db_password/config.php",
+        "mini-ctf/N05_web01_db_password/index.php",
+        "mini-ctf/BRIEFING-N05.md",
     ]:
         p = OUTPUT_DIR / rel
         print(f"     - {rel} ({p.stat().st_size} bytes)")

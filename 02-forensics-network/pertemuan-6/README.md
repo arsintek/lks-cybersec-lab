@@ -68,7 +68,9 @@ mkdir -p extracted
 | `mini-ctf/N02_dns_exfil.pcapng` | **Mini-CTF N-02** | DNS tunneling & dekode Base64 |
 | `mini-ctf/N03_ssh_breach.log` | **Mini-CTF N-03** | Log SSH brute-force & `Accepted password` |
 | `mini-ctf/N04_web_attack.log` | **Mini-CTF N-04** | Payload web 200 OK & token rahasia |
-| `cek-pertemuan6.sh` | Verifikasi | Validasi SHA-256 5 flag (Lab 1 + N-01 s.d. N-04) |
+| `mini-ctf/N05_web01_db_password/` | **Mini-CTF N-05 (Bonus)** | Simulasi web root `web01`: `config.php`, `index.php`, `uploads/` — temukan password database lewat terminal |
+| `mini-ctf/BRIEFING-N05.md` | **Mini-CTF N-05 (Bonus)** | Briefing misi N-05 dalam Bahasa Indonesia |
+| `cek-pertemuan6.sh` | Verifikasi | Validasi SHA-256 6 jawaban (Lab 1 + N-01 s.d. N-05) |
 | `generate_lab_pertemuan6.py` | Mentor | Generator artefak lab (pustaka standar Python) |
 
 ---
@@ -183,7 +185,7 @@ grep " 200 " access.log | grep -iE "admin|flag|backup"
 
 ## 🚩 Segmen 4 — Mini-CTF Mandiri (60 Menit)
 
-Kerjakan 4 misi berikut secara mandiri. Pindah ke folder `mini-ctf/`:
+Kerjakan 4 misi utama berikut ditambah 1 misi bonus **N-05** secara mandiri. Pindah ke folder `mini-ctf/`:
 
 ```bash
 cd ~/latihan-p6/mini-ctf
@@ -195,8 +197,36 @@ cd ~/latihan-p6/mini-ctf
 | **N-02** | `N02_dns_exfil.pcapng` | Terjadi kebocoran data lewat kueri DNS (*DNS Tunneling*). Filter paket DNS, gabungkan subdomain ter-encode **Base64** (`p1` s.d. `p4`), lalu dekode flag-nya. | Wireshark: filter `dns` & dekode Base64 |
 | **N-03** | `N03_ssh_breach.log` | Server mengalami ratusan percobaan login SSH. Temukan **IP penyerang terbanyak**, **jam keberhasilan login (`Accepted`)**, serta **user yang berhasil disusupi**. | Log Forensics: `grep`, `sort`, `uniq -c` |
 | **N-04** | `N04_web_attack.log` | Aplikasi web diserang menggunakan teknik **Directory Traversal & SQLi**. Temukan **URL payload yang mengembalikan status `200 OK`** beserta **token rahasia di parameter**. | Log Forensics: `grep -iE`, status code HTTP |
+| **N-05** | `N05_web01_db_password/` | **Bonus — Kredensial Database dari Shell `www-data`:** Kamu mendapat akses shell di `web01`. Jelajahi direktori `~/html` (simulasi folder lab), temukan file yang tepat, lalu baca password database. | Enumerasi berkas lewat terminal (`ls`, `cat`, `find`, `grep`) |
 
 **Format flag latihan:** `ARSINTEK{...}`. Catat setiap perintah/filter yang berhasil digunakan sebagai bahan **Mini Write-Up**.
+
+### 🖥️ Briefing Misi N-05 (Bonus) — Cari Password Database
+
+**Konteks:**
+
+Kamu sudah mendapatkan akses shell di server web `web01` sebagai user `www-data`. Aplikasi toko yang berjalan di server tersebut membaca password database dari sebuah file konfigurasi di dalam web root.
+
+**Misi:**
+
+Jelajahi direktori kerja, temukan file yang tepat, baca isinya, dan temukan password database. Folder `N05_web01_db_password/` pada lab ini adalah simulasi direktori `~/html` di server `web01`.
+
+**Cara menjalankan:**
+
+Tidak ada layanan web atau koneksi jaringan yang perlu dijalankan. Lakukan investigasi langsung dari terminal Kali Linux:
+
+```bash
+cd ~/latihan-p6/mini-ctf/N05_web01_db_password
+ls
+```
+
+Gunakan perintah shell dasar seperti `ls`, `cat`, `file`, `find`, atau `grep` untuk menemukan dan membaca file yang relevan.
+
+**Jawaban:**
+
+Temukan password database. Kamu dapat menuliskan password apa adanya atau dalam format flag `ARSINTEK{<password>}` — keduanya diterima skrip verifikasi.
+
+> Briefing mandiri N-05 juga tersedia di [`mini-ctf/BRIEFING-N05.md`](./mini-ctf/BRIEFING-N05.md).
 
 ### Petunjuk Pengerjaan
 
@@ -292,7 +322,7 @@ Temukan baris `200 OK` yang memuat payload `../` dan parameter `token=...`. Nila
 
 ## ✅ Verifikasi Flag
 
-Simpan seluruh **5 flag** (Lab 1 + N-01 s.d. N-04) ke `~/latihan-p6/flags.txt` — satu flag per baris — lalu jalankan:
+Simpan seluruh **6 jawaban** (Lab 1 + N-01 s.d. N-05) ke `~/latihan-p6/flags.txt` — satu jawaban per baris — lalu jalankan:
 
 ```bash
 cd ~/latihan-p6
@@ -305,7 +335,7 @@ chmod +x cek-pertemuan6.sh
 ./cek-pertemuan6.sh
 ```
 
-Skor maksimal 100 (20 poin per flag). Validasi memakai SHA-256 sehingga kunci tidak tertulis di skrip.
+Skor maksimal **120** (20 poin per jawaban: 5 tantangan utama + 1 bonus N-05). Untuk N-05, tulis password database apa adanya **atau** dalam format `ARSINTEK{<password>}`. Validasi memakai SHA-256 sehingga kunci tidak tertulis di skrip.
 
 ---
 
@@ -331,7 +361,7 @@ Dokumentasikan langkah dan temuan Anda untuk seluruh misi dalam berkas Markdown,
 - File sensitif yang terbuka:
 - Perintah:
 
-## N-01 s.d. N-04
+## N-01 s.d. N-05
 - (ulangi format ringkas: target, filter/perintah, temuan, flag)
 ```
 
