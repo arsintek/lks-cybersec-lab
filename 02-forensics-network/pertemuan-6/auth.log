@@ -1,0 +1,34 @@
+Dec 25 08:50:01 srv-portal CRON[1801]: pam_unix(cron:session): session opened for user root(uid=0)
+Dec 25 08:50:01 srv-portal CRON[1801]: pam_unix(cron:session): session closed for user root
+Dec 25 08:55:12 srv-portal sshd[1902]: Failed password for invalid user test from 198.51.100.23 port 40112 ssh2
+Dec 25 08:55:20 srv-portal sshd[1903]: Failed password for invalid user test from 198.51.100.23 port 40118 ssh2
+Dec 25 08:59:14 srv-portal sshd[2010]: Accepted publickey for admin_it from 192.168.56.10 port 50110 ssh2
+Dec 25 09:02:11 srv-portal sshd[2100]: Failed password for invalid user admin from 10.10.10.25 port 44001 ssh2
+Dec 25 09:02:18 srv-portal sshd[2101]: Failed password for root from 10.10.10.25 port 44002 ssh2
+Dec 25 09:02:25 srv-portal sshd[2102]: Failed password for root from 10.10.10.25 port 44003 ssh2
+Dec 25 09:02:32 srv-portal sshd[2103]: Failed password for invalid user admin from 10.10.10.25 port 44004 ssh2
+Dec 25 09:02:39 srv-portal sshd[2104]: Failed password for root from 10.10.10.25 port 44005 ssh2
+Dec 25 09:02:46 srv-portal sshd[2105]: Failed password for root from 10.10.10.25 port 44006 ssh2
+Dec 25 09:02:53 srv-portal sshd[2106]: Failed password for invalid user admin from 10.10.10.25 port 44007 ssh2
+Dec 25 09:03:00 srv-portal sshd[2107]: Failed password for root from 10.10.10.25 port 44008 ssh2
+Dec 25 09:03:07 srv-portal sshd[2108]: Failed password for root from 10.10.10.25 port 44009 ssh2
+Dec 25 09:03:14 srv-portal sshd[2109]: Failed password for invalid user admin from 10.10.10.25 port 44010 ssh2
+Dec 25 09:03:21 srv-portal sshd[2110]: Failed password for root from 10.10.10.25 port 44011 ssh2
+Dec 25 09:03:28 srv-portal sshd[2111]: Failed password for root from 10.10.10.25 port 44012 ssh2
+Dec 25 09:03:35 srv-portal sshd[2112]: Failed password for invalid user admin from 10.10.10.25 port 44013 ssh2
+Dec 25 09:03:42 srv-portal sshd[2113]: Failed password for root from 10.10.10.25 port 44014 ssh2
+Dec 25 09:03:49 srv-portal sshd[2114]: Failed password for root from 10.10.10.25 port 44015 ssh2
+Dec 25 09:03:56 srv-portal sshd[2115]: Failed password for invalid user admin from 10.10.10.25 port 44016 ssh2
+Dec 25 09:04:03 srv-portal sshd[2116]: Failed password for root from 10.10.10.25 port 44017 ssh2
+Dec 25 09:04:10 srv-portal sshd[2117]: Failed password for root from 10.10.10.25 port 44018 ssh2
+Dec 25 09:04:17 srv-portal sshd[2118]: Failed password for invalid user admin from 10.10.10.25 port 44019 ssh2
+Dec 25 09:04:24 srv-portal sshd[2119]: Failed password for root from 10.10.10.25 port 44020 ssh2
+Dec 25 09:04:31 srv-portal sshd[2120]: Failed password for root from 10.10.10.25 port 44021 ssh2
+Dec 25 09:04:38 srv-portal sshd[2121]: Failed password for invalid user admin from 10.10.10.25 port 44022 ssh2
+Dec 25 09:04:45 srv-portal sshd[2122]: Failed password for root from 10.10.10.25 port 44023 ssh2
+Dec 25 09:04:52 srv-portal sshd[2123]: Failed password for root from 10.10.10.25 port 44024 ssh2
+Dec 25 09:14:05 srv-portal sshd[2401]: Accepted password for operator from 10.10.10.25 port 51422 ssh2
+Dec 25 09:14:05 srv-portal sshd[2401]: pam_unix(sshd:session): session opened for user operator(uid=1002)
+Dec 25 09:14:40 srv-portal sudo: operator : TTY=pts/1 ; PWD=/home/operator ; USER=root ; COMMAND=/bin/cat /var/backups/config.tar.gz
+Dec 25 09:20:01 srv-portal CRON[2500]: pam_unix(cron:session): session opened for user root(uid=0)
+Dec 25 09:20:01 srv-portal CRON[2500]: pam_unix(cron:session): session closed for user root
